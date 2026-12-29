@@ -8,7 +8,13 @@
 | :---: | :---: | :---: | :---: |
 | Eight subjects | 2,400 word and phrase cards | Six age groups | Away from the screen |
 
-> **Release status** — The 4.1 game has passed its automated tests. Publication of the game files, Android APK and screenshot gallery is still in progress.
+## Play now · Picnic puzzles
+
+[**Save Wondertrail-Picnic.html**](https://github.com/theihtishaam/Wondertrail/raw/refs/heads/main/extras/picnic/Wondertrail-Picnic.html) &nbsp; · &nbsp; [Source and tests](extras/picnic)
+
+Download the file, then open it in a browser. If you see the code, choose **Save as** and keep the `.html` extension. Pick an age group and play through three levels of counting, sharing, time or shopping challenges. Each round has five questions. A first-try answer earns a star. Get three stars on Easy and four on Medium to open Hard. Your progress lasts for this session.
+
+> **Available now** — Picnic puzzles is a standalone bonus game. The collection described below is the full Wondertrail 4.1 app. Its source files, Android APK and screenshot gallery are pending publication.
 
 [**Read the learning guide**](docs/Learning-plan.md) &nbsp; · &nbsp; [**Open the printable activity sheet**](docs/Family-challenges.svg)
 
@@ -39,7 +45,7 @@ Follow the orange dots on the letter with a finger. Then take turns asking each 
 
 </details>
 
-## Jump in, or keep your place
+## Inside the full app · Jump in, or keep your place
 
 **Play without a profile** lets you choose an age group and begin. No name or exact age is needed. Guest progress ends when you exit or reload.
 

@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ecfaf4">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Picnic puzzles · Wondertrail</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#e4f6ee;color:#15384c;font:500 18px/1.45 system-ui,sans-serif}
+main{max-width:540px;margin:auto;padding:22px 16px max(24px,env(safe-area-inset-bottom));background:#fffcf3;min-height:100vh;min-height:100dvh}
+header,.between{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header b{font-size:1.22em;letter-spacing:-.05em}
+small,.label{font-size:.85em;color:#32635e;font-weight:700}
+h1,h2{font-size:1.7em;line-height:1.12;letter-spacing:-.04em;margin:.65em 0 .3em}
+h1:focus,h2:focus{outline:none}
+h2{font-size:1.32em}
+p{margin:.5em 0 1em}
+button{color:inherit;font:inherit;font-weight:700;cursor:pointer;border:2px solid #d4e5dc;border-radius:18px;min-height:54px;background:white;padding:.65em .7em;box-shadow:0 3px #cadfd6;overflow-wrap:anywhere;touch-action:manipulation}
+button:focus-visible{outline:4px solid #0950c6;outline-offset:2px}
+button:enabled:active{transform:translateY(2px);box-shadow:none}
+button:disabled{cursor:default;color:#53626e;background:#eeefef;box-shadow:none}
+button.win,.primary{width:100%;background:#076b59;border-color:#076b59;box-shadow:0 3px #104338;color:white}
+button.miss{background:#ffead9;border-color:#db955c;color:#803614}
+#reset{font-size:.85em;min-height:44px;padding:.4em .7em}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.grid button{display:grid;align-content:center;gap:2px;background:#fff}
+.grid small{font-size:.82em}
+.grid button:nth-child(2),.grid button:nth-child(5){background:#ffefc5}
+.grid button:nth-child(3),.grid button:nth-child(6){background:#def3ef}
+.grid.answer button{font-size:1.34em;background:white;min-height:76px}
+.grid.answer .win{background:#076b59;color:white}
+.grid.answer .miss{background:#ffead9;color:#803614}
+.stack{display:grid;gap:15px;margin:20px 0}
+.stack button{text-align:left;padding:16px}
+.illustration{width:100%;display:block;border-radius:24px;margin:18px 0}
+.exercise{background:#fff1cc;border-radius:22px;font-size:clamp(25px,7vw,35px);text-align:center;overflow-wrap:anywhere;font-weight:bold;padding:22px 10px;white-space:pre-wrap;margin:16px 0}
+#feedback{background:#e5f5ee;padding:14px;border-radius:16px;line-height:1.5}
+.marks{display:flex;gap:7px;padding:12px 0 4px}
+.marks span{height:9px;background:#d5e3dc;flex:1;border-radius:7px}
+.marks .solved{background:#07836a}
+.marks .current{background:#dda035}
+section{margin-top:16px}
+.big{font-size:21px}
+@media(max-width:360px){body{font-size:16px}main{padding-inline:12px}.grid{gap:9px}}
+</style>
+</head>
+<body>
+<main>
+<header><b>Wondertrail</b><button id="reset" hidden>Age groups</button></header>
+<svg class="illustration" viewBox="0 0 480 145" aria-hidden="true">
+<rect width="480" height="145" fill="#bceaf5"/>
+<circle cx="395" cy="50" r="32" fill="#ffcc54"/>
+<path d="M0 80Q103 43 202 89Q305 128 480 64V147H0Z" fill="#75bd8a"/>
+<path d="M0 100Q102 61 212 118Q373 62 480 111V150H0Z" fill="#267969"/>
+<path d="M91 101L109 26L131 101M44 131L68 57L91 131M412 133L431 50L454 133" fill="#105c54"/>
+<path d="M151 132L209 104H288L348 132Z" fill="#ffcc68"/>
+<path d="M171 122H328M192 113H307M212 106L183 132M235 106V132M262 106V132M286 106L314 132" stroke="#fff5be" stroke-width="5"/>
+<g transform="translate(194 10)">
+<path d="M18 52L8 5Q34 11 43 25H66Q81 8 103 5L92 50Q107 99 55 103Q4 99 18 52" fill="#e56727"/>
+<path d="M20 17L35 30L25 39ZM91 17L74 30L85 39Z" fill="#ffb67b"/>
+<path d="M16 59Q41 56 55 78Q68 56 95 59Q94 100 55 103Q15 98 16 59" fill="#fff2d7"/>
+<g fill="#1b3a46"><ellipse cx="38" cy="55" rx="4" ry="6"/><ellipse cx="73" cy="55" rx="4" ry="6"/><path d="M47 72Q55 67 64 72Q55 87 47 72"/></g>
+<path d="M45 80Q55 92 66 80" fill="none" stroke="#233e4d" stroke-width="3" stroke-linecap="round"/>
+</g></svg>
+<section id="card"></section>
+<noscript>Open this file in a browser with JavaScript enabled.</noscript>
+</main>
+<script>
+'use strict'
+function deal(band,level,index,rng=Math.random) {
+ const n=(a,b)=>a+Math.floor(rng()*(b-a+1))
+ const pick=a=>a[n(0,a.length-1)]
+ const shuffle=a=>{for(let i=a.length-1;i>0;--i){let j=n(0,i); [a[i],a[j]]=[a[j],a[i]]}return a}
+ const showTime=m=> (Math.floor(m/60)%12||12)+':'+String(m%60).padStart(2,'0')
+ let q,art,answer,hint
+ const set=(t,s,a,h)=>{q=t; art=s; answer=a; hint=h}
+ const fruit=pick(['🍎','🍐','🍊','🍓'])
+ const add=(a,b)=>set('How many altogether?',a+' + '+b,a+b,'Start at '+a+' and count forward '+b+' more.')
+ const take=(a,b)=>set('How many are left?',a+' − '+b,a-b,'Start at '+a+' and count back '+b+'.')
+ const bags=(a,b)=>set(a+' bags with '+b+' pears in each. How many pears?',a+' × '+b,a*b,'Count in groups of '+b+', once for each bag.')
+ const share=(a,b)=>set('Share '+a*b+' apples equally among '+a+' people. How many each?',a*b+' ÷ '+a,b,'Which number multiplied by '+a+' gives '+a*b+'?')
+ const fraction=(a,b,k)=>set('There are '+(b*k)+' slices. How many make this fraction?',a+' / '+b,a*k,'Divide '+b*k+' by '+b+', then multiply by '+a+'.')
+ const price=(a,b,extra)=>set('Each box costs '+a+' coins. Buy '+b+' boxes with '+(a*b+extra)+' coins. What change do you get?',(a*b+extra)+' − ('+b+' × '+a+')',extra,'Work out the cost of the boxes before subtracting it from your coins.')
+ const sale=(k,off)=>set('A picnic set costs '+k*100+' coins. What is the price after the discount?',off+'% off',k*(100-off),'Find '+off+' coins off each 100, then subtract that discount.')
+ const next=(a,d)=>set('Which number comes next?', [a,a+d,a+2*d,'?'].join('   '),a+3*d,'Find the difference between two neighbours and keep adding it.')
+ const clock=(m,delta)=>{
+  set('The walk takes '+delta+' minutes. What time do we arrive?',showTime(m)+' + '+delta+' min',showTime(m+delta),'Count to the next hour first if you cross it. There are 60 minutes in one hour.')
+  const times=[answer,showTime(m+delta+5),showTime(m+delta+60),showTime(m+delta-5)]
+  return {q,art,answer,hint,choices:shuffle(times)}
+ }
+ if(band===0){
+  const a=n(1,[4,6,8][level]), b=n(1,3)
+  if(level===0 || index===0)set('How many?',fruit.repeat(a),a,'Point to each fruit once as you count.')
+  else if(level===2 && index%2) set('How many are left?',fruit.repeat(a+1)+' − 1',a,'Cover one fruit with your finger. Count the rest.')
+  else set('How many altogether?',fruit.repeat(a)+' + '+fruit.repeat(b),a+b,'Count the first group, then keep going.')
+ } else if(band===1){
+  const a=n(2,6+5*level), b=n(1,4+4*level)
+  if(level===2 && index%2===0)bags(n(2,5),n(2,5))
+  else if(index%2)take(a+b,b)
+  else add(a,b)
+ } else if(band===2){
+  const a=n(2,5+level*3),b=n(2,4+level*3)
+  if(level>0 && index%2===0)fraction(level===1?1:3,4,n(2,5))
+  else if(index===3 && level===2)return clock(n(10,39)*15,pick([20,35,45,70]))
+  else if(index%2)share(a,b)
+  else bags(a,b)
+ } else if(band===3){
+  const a=n(2,6+level),b=n(2,8+level*4),c=n(1,10+level*6)
+  if(index===0||index===3)next(a,b)
+  else if(level===0)share(a,b)
+  else if(index===2)fraction(n(2,4),5,n(2,8))
+  else if(level===2&&index===4)sale(n(2,9),pick([15,25,35,45]))
+  else set('How many items were in each of the '+a+' bags before we added '+c+' extra items to the total?',a+' × ? + '+c+' = '+(a*b+c),b,'Subtract '+c+' from '+(a*b+c)+' and divide the rest by '+a+'.')
+ } else if(band===4){
+  if(index===0||index===3)return clock(n(15,43)*15,pick([[15,30],[25,45,70],[38,73,106]][level]))
+  if(level>0 && index%2) sale(n(2,5+level),pick(level===1?[10,20,50]:[15,25,35]))
+  else price(n(2,5+level*8),n(2,4+level),n(1,12+level*10))
+ } else {
+  const a=n(1,9+level*9),b=n(2,5+level*4)
+  if(index===0||index===3)next(a,b)
+  else if(index===1)return clock(n(12,44)*15,pick([[15,30],[25,40],[35,55,85]][level]))
+  else if(level===2 && index===2)price(a,b,n(1,40))
+  else if(index===4)take(a+b,b)
+  else add(a,b)
+ }
+ const size=band===0?3:4
+ const base=Math.max(0,answer-n(0,size-1))
+ return {q,art,answer:String(answer),hint,choices:shuffle(Array.from({length:size},(_,i)=>String(i+base)))}
+}
+function target(level){return [3,4,4][level]}
+function earn(level,points,unlocked){return points>=target(level)?Math.max(unlocked,Math.min(3,level+1)):unlocked}
+
+const groups=['First fruits','Little helpers','Sharing fairly','Find the rule','Plan a picnic','Garden club']
+const ages=['3–5','6–8','9–12','13–17','18–59','60+']
+const levels=['Easy','Medium','Hard']
+const card=document.getElementById('card')
+const reset=document.getElementById('reset')
+const banner=document.querySelector('svg')
+const records=groups.map(()=>({open:0,bests:[null,null,null]}))
+let band=0,level=0,index=0,points=0,questions=[]
+function el(tag,text='',name=''){
+ const node=document.createElement(tag)
+ node.className=name
+ node.textContent=text
+ return node
+}
+function button(text,action,cls=''){
+ const b=el('button',text,cls)
+ b.type='button'
+ b.onclick=action
+ return b
+}
+function view(title,extra,intro=false){
+ banner.hidden=!intro
+ banner.style.display=intro?'block':'none'
+ const h=el(intro?'h1':'h2',title)
+ h.tabIndex=-1
+ card.replaceChildren(...(extra?[extra]:[]),h)
+ h.focus({preventScroll:true})
+ window.scrollTo(0,0)
+}
+function home(){
+ reset.hidden=true
+ card.className=''
+ view('Picnic puzzles',null,true)
+ const grid=el('div','','grid')
+ groups.forEach((g,i)=>{
+  const b=button(ages[i],()=>{band=i;menu()})
+  b.append(el('small',g))
+  grid.append(b)
+ })
+ card.append(el('p','Choose a starting group. Younger players can count with a grown-up.'),grid,el('small','No account needed. Progress lasts until you reload or close this page.'))
+}
+reset.onclick=home
+function menu(){
+ reset.hidden=false
+ card.className=band===5?'big':''
+ const r=records[band]
+ view(groups[band],null,true)
+ const rows=el('div','','stack')
+ levels.forEach((name,i)=>{
+  const b=button(name,()=>begin(i))
+  b.disabled=i>r.open
+  const label=b.disabled?'Finish '+levels[i-1]+' to unlock':r.bests[i]===null?'Goal '+target(i)+' / 5':'Best '+r.bests[i]+' / 5 · Goal '+target(i)
+  b.append(el('br'),el('small',label))
+  rows.append(b)
+ })
+ card.append(el('p','Try five questions. A first-try answer earns a star. Use a clue and keep going if you miss one.'),rows)
+}
+function begin(i){
+ if(i>records[band].open)return
+ level=i;index=0;points=0
+ questions=[]
+ for(let j=0;j<5;j++){
+  let item
+  for(let k=0;k<15;k++){
+   item=deal(band,level,j)
+   if(!questions.some(t=>t.art===item.art&&t.q===item.q))break
+  }
+  questions.push(item)
+ }
+ play()
+}
+function play(){
+ const item=questions[index]
+ let clean=true,finished=false
+ const tag=el('div','','between')
+ tag.append(el('small',levels[level]+' · '+(index+1)+' of 5'),el('small','★ '+points+' / 5'))
+ view(item.q,tag)
+ const marks=el('div','','marks')
+ for(let i=0;i<5;i++)marks.append(el('span','',i===index?'current':i<index?'solved':''))
+ const answers=el('div','','grid answer')
+ const note=el('p','Choose an answer.')
+ note.id='feedback'
+ note.setAttribute('role','status')
+ const next=button(index===4?'See results':'Next challenge',()=>{if(finished){++index===5?results():play()}},'primary')
+ next.hidden=true
+ item.choices.forEach(choice=>{
+  const b=button(choice,()=>{
+   if(finished)return
+   if(choice!==item.answer){
+    b.disabled=true;b.className='miss'
+    clean=false
+    note.textContent='Try again. '+item.hint
+    return
+   }
+   finished=true
+   if(clean)points++
+   for(const child of answers.children)child.disabled=true
+   b.className='win'
+   tag.lastChild.textContent='★ '+points+' / 5'
+   marks.children[index].className='solved'
+   note.textContent=(clean?'You earned a star! ':'You solved it! ')+item.answer+' is correct.'
+   next.hidden=false
+   next.focus()
+  })
+  answers.append(b)
+ })
+ card.append(marks,el('div',item.art,'exercise'),answers,note,next)
+}
+function results(){
+ const r=records[band],passed=points>=target(level)
+ r.open=earn(level,points,r.open)
+ r.bests[level]=Math.max(r.bests[level]||0,points)
+ view(!passed?'Try another picnic':level===2?'Picnic champion!':levels[level+1]+' unlocked!',null,true)
+ card.append(el('p','You solved all five. '+points+' first-try stars out of 5. '+(passed?'Well played!':'Try for '+target(level)+' stars next time.')))
+ const rows=el('div','','stack')
+ if(passed&&level<2)rows.append(button('Play '+levels[level+1],()=>begin(level+1),'primary'))
+ rows.append(button('Play '+levels[level]+' again',()=>begin(level)),button('See my levels',menu))
+ card.append(rows)
+}
+home()
+</script>
+</body>
+</html>
