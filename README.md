@@ -10,7 +10,13 @@
 
 > **Release status** — The 4.1 game has passed its automated tests. Publication of the game files, Android APK and screenshot gallery is still in progress.
 
-## Try three challenges right here
+[**Read the learning guide**](docs/Learning-plan.md) &nbsp; · &nbsp; [**Open the printable activity sheet**](docs/Family-challenges.svg)
+
+## Try a challenge right here
+
+![Three activities. Trace A, shade three quarters of eight pizza slices and add 35 minutes to an analogue clock showing 9:45.](docs/Family-challenges.svg)
+
+Follow the orange dots on the letter with a finger. Then take turns asking each other the questions below. Tap a question to reveal the answer.
 
 <details>
 <summary>🍕 A pizza has eight slices. How many need toppings to cover three quarters?</summary>
