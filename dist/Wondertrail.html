@@ -3749,6 +3749,54 @@ div.swatch{width:78px;height:78px}
 @media(prefers-reduced-motion:reduce){.miniBoard *{animation:none!important;transition:none!important}}
 @media(min-width:650px){.arcGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:360px){.arcGrid{gap:9px}.beeField{gap:3px;padding:6px}.arcCard .badge{width:54px;height:54px}}
+
+/* Space Battle — WonderTrail-styled ~10/70/20 run shell */
+.arcFeature{width:100%;display:flex;align-items:center;gap:14px;text-align:start;padding:12px 16px;margin:0 0 14px;color:#123752;border:2px solid #7ec8bf;background:linear-gradient(120deg,#e8f8f5 0%,#fff9e8 55%,#ffe8d4 100%);border-radius:22px;box-shadow:0 4px 0 #08786e33}
+.arcFeature .badge{width:62px;height:62px;flex:none}
+.arcFeature span:nth-child(2){flex:1;display:grid;gap:2px;min-width:0}
+.arcFeature b{font:600 1.25rem Fredoka,sans-serif}
+.arcFeature small{color:#50677a;font-weight:600;line-height:1.25}
+.arcFeature .go{color:#08786e;font-weight:800;letter-spacing:.04em;text-transform:uppercase;font-size:.72rem}
+.game:has(.sbRun){max-width:none;width:100%;padding:0;gap:8px;align-items:stretch;text-align:start}
+.sbRun{display:grid;grid-template-rows:auto minmax(180px,1fr) auto;gap:0;width:100%;min-height:min(72svh,640px);border-radius:22px;overflow:hidden;border:2px solid #c5ddd8;background:linear-gradient(180deg,#e4f0ee,#fffbef);box-shadow:0 4px 0 #15345514}
+.sbHud{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 10px;background:linear-gradient(180deg,#dff3ef,#cfeae4);border-bottom:1px solid #b7d9d2;min-height:0}
+.sbPill{display:inline-flex;align-items:center;gap:6px;background:#fffbef;border:1px solid #c5ddd8;border-radius:12px;padding:5px 9px;min-height:32px}
+.sbPill small{color:#50677a;font-size:.62rem;font-weight:700;text-transform:uppercase}
+.sbVal{font:700 .95rem Fredoka,sans-serif;color:#193956}
+.sbLaser .sbVal{color:#08786e}.sbPoints .sbVal{color:#c47a12}.sbStreak .sbVal{color:#ff7042}
+.sbVersus{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border:1px dashed #8eb8b0;border-radius:10px;background:#fffbef99;font-size:.72rem;font-weight:700;color:#193956}
+.sbVersus .sbMuted{color:#8aa0ae}.sbVersus b{color:#c47a12;font-size:.62rem;letter-spacing:.06em}
+.sbVersus small{color:#8aa0ae;font-size:.58rem;font-weight:600}
+.sbSkill{margin-left:auto;font-size:.72rem;font-weight:700;color:#08786e;letter-spacing:.04em;text-transform:uppercase}
+.sbPlay{position:relative;min-height:180px;overflow:hidden;background:linear-gradient(180deg,#7ec8d4,#e8f6f4)}
+.sbCanvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.sbCombo{position:absolute;left:50%;top:12%;transform:translate(-50%,-10px);font:700 clamp(1.1rem,3.5vw,1.7rem) Fredoka,sans-serif;color:#c47a12;text-shadow:0 2px 0 #fffbef;opacity:0;pointer-events:none;transition:opacity .2s,transform .25s;white-space:nowrap}
+.sbCombo.show{opacity:1;transform:translate(-50%,0)}
+.sbCockpit{padding:8px 12px 10px;background:linear-gradient(180deg,#fffbef,#f3f8f6);border-top:2px solid #9ecfc6;display:flex;flex-direction:column;gap:4px;min-height:0}
+.sbEquation{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;min-height:40px}
+.sbExpr{font:700 clamp(1.3rem,4vw,2rem) Fredoka,sans-serif;color:#193956}
+.sbInput{width:clamp(58px,12vw,96px);background:transparent;border:0;border-bottom:3px solid #ff7042;text-align:center;font:700 clamp(1.3rem,4vw,2rem) Fredoka,sans-serif;color:#08786e;padding:2px 4px;caret-color:#08786e;min-height:44px}
+.sbAnswerZone{margin-top:6px;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.sbBonus{display:none;align-items:center;gap:8px;font:700 clamp(.85rem,2.4vw,1.05rem) Fredoka,sans-serif;color:#c47a12}
+.sbBonus.on{display:inline-flex}
+.sbTimer{width:30px;height:30px;border-radius:50%;border:2px solid #c47a12;display:grid;place-items:center;font-size:.9rem;color:#193956;background:#fff3d0}
+.sbChoices{display:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;width:100%;max-width:480px}
+.sbChoices.show{display:grid}
+.sbChoice{padding:9px 6px;border-radius:14px;background:#e8f4f1;border:2px solid #b7d9d2;font:700 clamp(1rem,3vw,1.25rem) Fredoka,sans-serif;color:#193956;box-shadow:0 3px #08786e22;min-height:48px}
+.sbChoice.correct{background:#c8f0c4;border-color:#08786e;color:#065a52}
+.sbChoice.wrong{background:#ffe0d6;border-color:#ff7042;color:#9a3a22}
+.sbFeedback{text-align:center;min-height:1.15em;margin:2px 0 0;font-size:.82rem;font-weight:650;color:#50677a}
+.sbFeedback.ok{color:#065a52}.sbFeedback.bad{color:#9a3a22}.sbFeedback.bonus{color:#c47a12}
+.sbHints{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:.65rem;color:#8aa0ae;font-weight:600}
+.sbRun.shake{animation:sbShake .28s ease}
+@keyframes sbShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@media(max-width:600px){
+  .sbChoices{grid-template-columns:repeat(2,1fr)}
+  .sbVersus small{display:none}
+  .sbRun{min-height:min(78svh,700px)}
+  .sbSkill{width:100%;margin-left:0;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){.sbRun,.sbCombo,.sbCanvas{animation:none!important;transition:none!important}}
 </style></head>
 <body><div id="app"></div><div id="notice" role="status"></div><script>"use strict";
 function h(tag, props, ...children) {
@@ -5560,6 +5608,7 @@ function viewArt(uri) { mount(page([bar('My picture', journal), h("main", { clas
 // Ordered by recommended first activity. Other subjects remain available through Games.
 const arcadeIds=['rally','balloons','bee','orbit','safari','cafe']
 Object.assign(games, {
+    spacebattle:['Weltraumkampf','Laser mit Mathe laden und Aliens treffen','rocket'],
     rally:['Number rally','Race through the correct number gates','racer'],
     balloons:['Balloon pop','Pop the balloons in counting order','balloon'],
     bee:['Bee trail','Follow arrows to the right flower','honey'],
@@ -5618,7 +5667,7 @@ Object.assign(games, {
     date: ['Calendar puzzles', 'Calculate dates and weekdays', 'clock']
 });
 const groups = {
-    'Maths': ['rally', 'balloons', 'pizza', 'calculate', 'buildsum', 'count', 'amount', 'math', 'tables', 'balance', 'missing', 'order', 'pyramid', 'sequence', 'fractions', 'units', 'area', 'percent', 'algebra', 'roman'],
+    'Maths': ['spacebattle', 'rally', 'balloons', 'pizza', 'calculate', 'buildsum', 'count', 'amount', 'math', 'tables', 'balance', 'missing', 'order', 'pyramid', 'sequence', 'fractions', 'units', 'area', 'percent', 'algebra', 'roman'],
     'Puzzles': ['bee', 'garden', 'spot', 'echo', 'sliding', 'tower', 'pour', 'squares', 'shapes', 'size', 'repeat', 'odd', 'jigsaw', 'pairs', 'memory', 'lights', 'trailmix', 'sudoku', 'logic'],
     'Words': ['orbit', 'sentences', 'synonyms', 'alphabet', 'riddles', 'wordsgrid', 'abc', 'trace', 'words', 'opposite', 'language'],
     'History': ['years', 'history', 'timeline'],
@@ -5630,9 +5679,9 @@ const groups = {
 const category = (id) => Object.keys(groups).find(k => groups[k].includes(id)) || 'Review';
 const suggested = [
     'trace paint count abc jigsaw pairs amount odd shapes repeat rainbow size trailmix memory',
-    'math words clock tables jigsaw basket route history geo nature abc count shapes tech pairs repeat order opposite trace paint space amount flags balance odd size rainbow memory trailmix sequence',
-    'history pyramid geo fractions route space tech tables units math basket nature words order missing area clock timeline code sudoku memory jigsaw language opposite roman lights trailmix flags paint sequence balance date pairs',
-    'algebra lights code percent timeline logic space tech sudoku area pyramid date words money life route history balance geo missing fractions units language flags roman sequence jigsaw memory math basket nature order opposite paint clock tables pairs trailmix',
+    'spacebattle math words clock tables jigsaw basket route history geo nature abc count shapes tech pairs repeat order opposite trace paint space amount flags balance odd size rainbow memory trailmix sequence',
+    'spacebattle history pyramid geo fractions route space tech tables units math basket nature words order missing area clock timeline code sudoku memory jigsaw language opposite roman lights trailmix flags paint sequence balance date pairs',
+    'spacebattle algebra lights code percent timeline logic space tech sudoku area pyramid date words money life route history balance geo missing fractions units language flags roman sequence jigsaw memory math basket nature order opposite paint clock tables pairs trailmix',
     'logic basket lights money language history date sudoku percent life timeline code words flags geo tech space area balance memory route algebra missing fractions units roman pyramid math nature sequence order paint jigsaw pairs clock opposite tables trailmix',
     'pairs words history clock jigsaw nature memory basket paint logic space geo date life opposite flags timeline math sudoku lights pyramid tech money balance language sequence area roman units fractions tables percent order trailmix missing code route'
 ];
@@ -10288,17 +10337,18 @@ objects.racer=kart('#ff7042')
 objects.balloon='<path d="M50 60Q37 81 56 97" stroke="#2e5677" fill="none" stroke-width="3"/><path fill="#f55570" d="M50 60l-7 12h14Z"/><ellipse cx="50" cy="35" rx="29" ry="32" fill="#ff6179"/><path d="M33 28Q35 19 44 16" stroke="#ffe5ea" fill="none" stroke-width="7" stroke-linecap="round"/>'
 objects.honey='<g stroke="#284565" stroke-width="3" fill="#f7fdff"><ellipse cx="38" cy="27" rx="16" ry="21" transform="rotate(-38 38 27)"/><ellipse cx="62" cy="27" rx="16" ry="21" transform="rotate(38 62 27)"/><ellipse cx="50" cy="58" rx="41" ry="29" fill="#ffcb3e"/></g><path d="M30 35Q21 57 30 80M48 31Q40 58 48 85" stroke="#293955" stroke-width="10" fill="none"/><circle cx="73" cy="50" r="4" fill="#193956"/><path d="M64 63q7 9 14 0" stroke="#193956" stroke-width="3" fill="none"/>'
 function arcadeLink(back){
- return btn([badge('racer'),h('span',null,h('small',null,'6 mini games'),h('b',null,'Kids’ arcade')),icon('play')],()=>arcadeHome(back),'arcLink')
+ return btn([badge('racer'),h('span',null,h('small',null,'Weltraumkampf + 6 minis'),h('b',null,'Kids’ arcade')),icon('play')],()=>arcadeHome(back),'arcLink')
 }
 function arcadeHome(back=home){
  const slot=data.player,band=pathIndex,again=()=>arcadeHome(back)
+ const feature=btn([badge('rocket'),h('span',null,h('small',null,'Arcade · DE · + − × ÷'),h('b',null,'Weltraumkampf'),h('small',null,'Laser mit Mathe laden und Aliens treffen')),h('span',{class:'go'},'Mission →')],()=>launch('spacebattle',again),'arcFeature')
  const grid=h('div',{class:'arcGrid'})
  const labels=arcadeIds.map((id,i)=>{
     const best=h('small',{class:'arcBest'},'Ready to play')
     grid.append(btn([badge(games[id][2]),h('b',null,gameName(id)),h('small',null,games[id][1]),best],()=>launch(id,again),'arcCard a'+i))
     return best
  })
- mount(page([bar('Kids’ arcade',back),h('main',{class:'arcMenu'},h('h2',null,'Pick a mini game'),h('small',null,'Play at your own pace. Get a hint whenever you like.'),grid,quickGuest?h('small',null,'Guest scores last until you leave.'):databaseStatus())]),back)
+ mount(page([bar('Kids’ arcade',back),h('main',{class:'arcMenu'},feature,h('h2',null,'Pick a mini game'),h('small',null,'Play at your own pace. Get a hint whenever you like.'),grid,quickGuest?h('small',null,'Guest scores last until you leave.'):databaseStatus())]),back)
  arcadeRecords(slot,band).then(records=>{
     if(!grid.isConnected||data.player!==slot||pathIndex!==band)return
     arcadeIds.forEach((id,i)=>{
@@ -10555,6 +10605,568 @@ function cafeGame(){
 }
 Object.assign(boardActivities,{rally:rallyGame,balloons:balloonGame,bee:beeGame,orbit:orbitGame,safari:safariGame,cafe:cafeGame})
 
+// Weltraumkampf — flagship maths arcade mode (DE). WonderTrail chrome + canvas stage.
+// Answers power lasers; typed Enter + MC; digits never trigger 1–4 while typing.
+
+const SB_ROUNDS = 8
+const SB_BONUS_MS = 3000
+const SB_SKILLS = ['Addition', 'Subtraktion', 'Multiplikation', 'Division']
+
+function sbMakeQuestion(band) {
+  const skill = pick(SB_SKILLS)
+  let a, b, q, ans
+  if (skill === 'Addition') {
+    a = rand(band === 0 ? 2 : 10, band === 0 ? 12 : band === 1 ? 40 : 80)
+    b = rand(band === 0 ? 2 : 10, band === 0 ? 12 : band === 1 ? 40 : 80)
+    q = a + ' + ' + b
+    ans = a + b
+  } else if (skill === 'Subtraktion') {
+    a = rand(band === 0 ? 8 : 20, band === 0 ? 20 : band === 1 ? 60 : 120)
+    b = rand(1, Math.max(1, Math.floor(a * 0.85)))
+    q = a + ' − ' + b
+    ans = a - b
+  } else if (skill === 'Multiplikation') {
+    a = rand(2, band === 0 ? 5 : band === 1 ? 9 : 12)
+    b = rand(2, band === 0 ? 5 : band === 1 ? 9 : 12)
+    q = a + ' × ' + b
+    ans = a * b
+  } else {
+    b = rand(2, band === 0 ? 5 : band === 1 ? 9 : 12)
+    ans = rand(2, band === 0 ? 6 : band === 1 ? 10 : 12)
+    a = b * ans
+    q = a + ' ÷ ' + b
+  }
+  const choices = new Set([ans])
+  while (choices.size < 4) {
+    const d = rand(1, Math.max(3, Math.floor(Math.abs(ans) * 0.2) + 2))
+    choices.add(Math.max(0, ans + (Math.random() < 0.5 ? -d : d)))
+  }
+  return { skill, q, ans, choices: shuffle([...choices]) }
+}
+
+function sbBeep(freq, dur, type, gain) {
+  if (!data.sound) return
+  try {
+    ac = ac || new AudioContext()
+    if (ac.state === 'suspended') void ac.resume()
+    const t = ac.currentTime, osc = ac.createOscillator(), amp = ac.createGain()
+    osc.type = type || 'square'
+    osc.frequency.value = freq
+    amp.gain.setValueAtTime(gain || 0.04, t)
+    amp.gain.exponentialRampToValueAtTime(0.0001, t + dur)
+    osc.connect(amp)
+    amp.connect(ac.destination)
+    osc.start(t)
+    osc.stop(t + dur + 0.02)
+  } catch {}
+}
+
+function spaceBattleGame() {
+  const band = level
+  let round = 0, asked = 0, correct = 0, score = 0, hits = 0, streak = 0, bestStreak = 0, wave = 1
+  let answered = false, over = false, question = null
+  let choicesVisible = false, bonusWindow = false, earlyBonuses = 0
+  let choiceTimer = 0, choiceCountdown = 0, raf = 0, resizeObs = null
+  let stage = null
+
+  const laserVal = h('strong', { class: 'sbVal' }, '1')
+  const scoreVal = h('strong', { class: 'sbVal' }, '0')
+  const streakVal = h('strong', { class: 'sbVal' }, '0')
+  const waveVal = h('strong', { class: 'sbVal' }, '1')
+  const skillLabel = h('span', { class: 'sbSkill' }, 'Weltraumkampf')
+  const expr = h('span', { class: 'sbExpr' }, '…')
+  const answerInput = h('input', {
+    class: 'sbInput',
+    type: 'text',
+    inputmode: 'numeric',
+    autocomplete: 'off',
+    'aria-label': 'Ergebnis eingeben'
+  })
+  const bonusCue = h('div', { class: 'sbBonus' },
+    h('span', { class: 'sbTimer' }, '3'),
+    h('span', null, 'Bonus! Tippe jetzt für ', h('b', null, 'Doppelpunkte')))
+  const choices = h('div', { class: 'sbChoices', role: 'group', 'aria-label': 'Antwortmöglichkeiten' })
+  const feedback = h('p', { class: 'sbFeedback', role: 'status' }, 'Richtig tippen vor der Auswahl = Doppelpunkte.')
+  const roundHint = h('span', { class: 'sbRound' }, 'Aufgabe 1/' + SB_ROUNDS)
+  const comboBanner = h('div', { class: 'sbCombo', 'aria-hidden': 'true' })
+  const canvas = h('canvas', { class: 'sbCanvas', 'aria-label': 'Spielfeld: bewegen und tippen zum Feuern' })
+
+  const hud = h('div', { class: 'sbHud' },
+    h('div', { class: 'sbPill sbLaser' }, h('small', null, 'Laser'), laserVal),
+    h('div', { class: 'sbPill sbPoints' }, h('small', null, 'Punkte'), scoreVal),
+    h('div', { class: 'sbPill sbStreak' }, h('small', null, 'Serie'), streakVal),
+    h('div', { class: 'sbPill' }, h('small', null, 'Welle'), waveVal),
+    h('div', { class: 'sbVersus', title: 'Später: Versus' },
+      h('span', null, 'Du'), h('b', null, 'VS'), h('span', { class: 'sbMuted' }, 'P2'), h('small', null, 'bald')),
+    skillLabel)
+
+  const playfield = h('div', { class: 'sbPlay' }, canvas, comboBanner)
+  const cockpit = h('div', { class: 'sbCockpit' },
+    h('div', { class: 'sbEquation' }, expr, answerInput),
+    h('div', { class: 'sbAnswerZone' }, bonusCue, choices),
+    feedback,
+    h('div', { class: 'sbHints' },
+      h('span', null, 'Tippen + Enter · 1–4 nur ohne Tippfokus · Leertaste feuern'),
+      roundHint))
+
+  const run = h('div', { class: 'sbRun' }, hud, playfield, cockpit)
+
+  function syncHud() {
+    laserVal.textContent = String(stage ? stage.ammo : 0)
+    scoreVal.textContent = String(score)
+    streakVal.textContent = String(streak)
+    waveVal.textContent = wave + '/6'
+  }
+
+  function clearChoiceDelay() {
+    clearTimeout(choiceTimer)
+    clearInterval(choiceCountdown)
+    choiceTimer = 0
+    choiceCountdown = 0
+  }
+
+  function revealChoices() {
+    if (over || answered) return
+    clearChoiceDelay()
+    choicesVisible = true
+    bonusWindow = false
+    bonusCue.classList.remove('on')
+    choices.classList.add('show')
+    feedback.className = 'sbFeedback'
+    feedback.textContent = 'Auswahl frei — normale Punkte.'
+  }
+
+  function startChoiceDelay() {
+    clearChoiceDelay()
+    choicesVisible = false
+    bonusWindow = true
+    choices.classList.remove('show')
+    bonusCue.classList.add('on')
+    let left = 3
+    bonusCue.querySelector('.sbTimer').textContent = String(left)
+    feedback.className = 'sbFeedback bonus'
+    feedback.textContent = 'Bonus-Fenster: Ergebnis tippen = Doppelpunkte!'
+    choiceCountdown = setInterval(() => {
+      left -= 1
+      bonusCue.querySelector('.sbTimer').textContent = String(Math.max(0, left))
+      if (left <= 0) {
+        clearInterval(choiceCountdown)
+        choiceCountdown = 0
+      }
+    }, 1000)
+    choiceTimer = setTimeout(revealChoices, SB_BONUS_MS)
+  }
+
+  function flashCombo(n) {
+    comboBanner.textContent = 'COMBO ×' + n + '!'
+    comboBanner.classList.add('show')
+    sbBeep(700, 0.07, 'square', 0.035)
+    later(850, () => comboBanner.classList.remove('show'))
+  }
+
+  function spawnBurst(x, y, color) {
+    if (!stage) return
+    for (let i = 0; i < 10; i++) {
+      stage.particles.push({
+        x, y,
+        vx: (Math.random() - 0.5) * 5,
+        vy: (Math.random() - 0.5) * 5 - 1,
+        life: 18 + rand(0, 10),
+        color
+      })
+    }
+  }
+
+  function spawnWave() {
+    if (!stage) return
+    const n = Math.min(7, 3 + wave)
+    stage.enemies = []
+    for (let i = 0; i < n; i++) {
+      stage.enemies.push({
+        x: 40 + i * ((stage.w - 80) / Math.max(1, n - 1)),
+        y: 48 + Math.random() * 50,
+        dx: (Math.random() < 0.5 ? -1 : 1) * (0.35 + Math.random() * 0.45 + wave * 0.05),
+        r: 16 + Math.random() * 8,
+        hue: i % 2,
+        alive: true,
+        phase: Math.random() * 6
+      })
+    }
+  }
+
+  function fire() {
+    if (!stage || over) return
+    if (stage.ammo <= 0) {
+      feedback.className = 'sbFeedback bad'
+      feedback.textContent = 'Kein Laser! Erst eine Aufgabe richtig lösen.'
+      sbBeep(180, 0.12, 'triangle', 0.04)
+      return
+    }
+    stage.ammo--
+    stage.bullets.push({ x: stage.shipX, y: stage.h * 0.78, vy: -9 })
+    syncHud()
+    sbBeep(420, 0.05, 'sawtooth', 0.03)
+  }
+
+  function drawShip(ctx, x, y, tick) {
+    ctx.save()
+    ctx.translate(x, y)
+    const flame = 10 + Math.sin(tick * 0.4) * 4
+    ctx.fillStyle = '#ffc857'
+    ctx.beginPath(); ctx.moveTo(-7, 10); ctx.lineTo(0, 10 + flame); ctx.lineTo(7, 10); ctx.fill()
+    ctx.fillStyle = '#ff7042'
+    ctx.beginPath(); ctx.moveTo(-3, 10); ctx.lineTo(0, 10 + flame * 0.6); ctx.lineTo(3, 10); ctx.fill()
+    ctx.fillStyle = '#2aa39a'
+    ctx.beginPath(); ctx.moveTo(0, -28); ctx.bezierCurveTo(18, -6, 20, 8, 0, 16); ctx.bezierCurveTo(-20, 8, -18, -6, 0, -28); ctx.fill()
+    ctx.fillStyle = '#193956'
+    ctx.beginPath(); ctx.moveTo(0, -16); ctx.bezierCurveTo(10, -2, 10, 6, 0, 8); ctx.bezierCurveTo(-10, 6, -10, -2, 0, -16); ctx.fill()
+    ctx.fillStyle = '#ffe08a'
+    ctx.beginPath(); ctx.arc(0, -1, 5, 0, Math.PI * 2); ctx.fill()
+    ctx.fillStyle = '#ff7042'
+    ctx.beginPath(); ctx.moveTo(-12, 2); ctx.lineTo(-30, 14); ctx.lineTo(-9, 9); ctx.fill()
+    ctx.beginPath(); ctx.moveTo(12, 2); ctx.lineTo(30, 14); ctx.lineTo(9, 9); ctx.fill()
+    ctx.restore()
+  }
+
+  function drawAlien(ctx, x, y, r, hue, tick) {
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.rotate(Math.sin(tick * 0.05) * 0.1)
+    const body = hue ? '#ff7042' : '#2aa39a'
+    ctx.fillStyle = body
+    ctx.beginPath(); ctx.ellipse(0, 0, r * 1.15, r * 0.9, 0, 0, Math.PI * 2); ctx.fill()
+    ctx.fillStyle = hue ? '#ffc857' : '#b8e986'
+    ctx.beginPath(); ctx.ellipse(0, -r * 0.35, r * 0.55, r * 0.42, 0, Math.PI, 0); ctx.fill()
+    ctx.fillStyle = '#193956'
+    ctx.beginPath(); ctx.arc(-r * 0.3, -r * 0.05, r * 0.2, 0, Math.PI * 2); ctx.fill()
+    ctx.beginPath(); ctx.arc(r * 0.3, -r * 0.05, r * 0.2, 0, Math.PI * 2); ctx.fill()
+    ctx.fillStyle = '#fff'
+    ctx.beginPath(); ctx.arc(-r * 0.22, -r * 0.12, r * 0.07, 0, Math.PI * 2); ctx.fill()
+    ctx.beginPath(); ctx.arc(r * 0.36, -r * 0.12, r * 0.07, 0, Math.PI * 2); ctx.fill()
+    ctx.strokeStyle = body
+    ctx.lineWidth = 3
+    for (let i = -1; i <= 1; i++) {
+      ctx.beginPath()
+      ctx.moveTo(i * r * 0.35, r * 0.5)
+      ctx.quadraticCurveTo(i * r * 0.5, r * 0.95 + Math.sin(tick * 0.1 + i) * 4, i * r * 0.2, r * 1.2)
+      ctx.stroke()
+    }
+    ctx.restore()
+  }
+
+  function fitCanvas() {
+    const wrap = playfield
+    const dpr = Math.min(2, window.devicePixelRatio || 1)
+    const w = Math.max(280, wrap.clientWidth || 320)
+    const h = Math.max(160, wrap.clientHeight || 220)
+    canvas.width = Math.round(w * dpr)
+    canvas.height = Math.round(h * dpr)
+    canvas.style.width = '100%'
+    canvas.style.height = '100%'
+    const ctx = canvas.getContext('2d')
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+    if (stage) {
+      const ratio = stage.shipX / Math.max(1, stage.w)
+      stage.w = w
+      stage.h = h
+      stage.ctx = ctx
+      stage.shipX = Math.max(28, Math.min(w - 28, ratio * w))
+      stage.shipY = h * 0.82
+    }
+    return { ctx, w, h }
+  }
+
+  function drawFrame() {
+    if (!stage || over) return
+    const st = stage, ctx = st.ctx, w = st.w, h = st.h
+    st.tick++
+    let ox = 0, oy = 0
+    if (st.shake > 0) {
+      ox = (Math.random() - 0.5) * st.shake
+      oy = (Math.random() - 0.5) * st.shake
+      st.shake *= 0.85
+      if (st.shake < 0.4) st.shake = 0
+    }
+    ctx.save()
+    ctx.translate(ox, oy)
+
+    const sky = ctx.createLinearGradient(0, 0, 0, h)
+    sky.addColorStop(0, '#7ec8d4')
+    sky.addColorStop(0.45, '#b7e4ea')
+    sky.addColorStop(1, '#e8f6f4')
+    ctx.fillStyle = sky
+    ctx.fillRect(0, 0, w, h)
+
+    // soft paper-cloud bands
+    ctx.fillStyle = 'rgba(255,251,239,0.35)'
+    ctx.beginPath()
+    ctx.ellipse(w * 0.2, h * 0.18, w * 0.28, h * 0.08, 0, 0, Math.PI * 2)
+    ctx.ellipse(w * 0.75, h * 0.12, w * 0.22, h * 0.06, 0, 0, Math.PI * 2)
+    ctx.fill()
+
+    st.stars.forEach(a => {
+      a.y += a.v
+      if (a.y > h) { a.y = 0; a.x = Math.random() * w }
+      ctx.globalAlpha = a.a
+      ctx.fillStyle = '#fff9e8'
+      ctx.beginPath(); ctx.arc(a.x, a.y, a.s, 0, Math.PI * 2); ctx.fill()
+      ctx.globalAlpha = 1
+    })
+
+    if (st.shieldFlash > 0) {
+      ctx.fillStyle = 'rgba(255,112,66,' + (st.shieldFlash / 30) + ')'
+      ctx.fillRect(0, 0, w, h)
+      st.shieldFlash--
+    }
+
+    st.enemies.forEach(e => {
+      if (!e.alive) return
+      e.x += e.dx
+      if (e.x < 28 || e.x > w - 28) e.dx *= -1
+      e.y = 48 + Math.sin(st.tick * 0.02 + e.phase) * 16
+      drawAlien(ctx, e.x, e.y, e.r, e.hue, st.tick)
+    })
+
+    st.bullets.forEach(b => {
+      b.y += b.vy
+      ctx.fillStyle = '#08786e'
+      ctx.shadowColor = '#2aa39a'
+      ctx.shadowBlur = 8
+      ctx.fillRect(b.x - 2.5, b.y, 5, 14)
+      ctx.shadowBlur = 0
+    })
+    st.bullets = st.bullets.filter(b => b.y > -20)
+
+    st.bullets.forEach(b => {
+      st.enemies.forEach(e => {
+        if (!e.alive) return
+        if (Math.abs(b.x - e.x) < e.r + 8 && Math.abs(b.y - e.y) < e.r + 10) {
+          e.alive = false
+          b.y = -99
+          hits++
+          score += 10
+          spawnBurst(e.x, e.y, '#ffc857')
+          sbBeep(520, 0.06, 'square', 0.04)
+          later(50, () => sbBeep(780, 0.1, 'triangle', 0.035))
+          syncHud()
+        }
+      })
+    })
+
+    if (!st.wavePending && st.enemies.length && st.enemies.every(e => !e.alive)) {
+      st.wavePending = true
+      st.enemies = []
+      later(400, () => {
+        if (stage && !over) {
+          spawnWave()
+          stage.wavePending = false
+        }
+      })
+    }
+
+    st.particles = st.particles.filter(p => p.life-- > 0)
+    st.particles.forEach(p => {
+      p.x += p.vx; p.y += p.vy
+      ctx.globalAlpha = Math.max(0, p.life / 24)
+      ctx.fillStyle = p.color
+      ctx.beginPath(); ctx.arc(p.x, p.y, 3, 0, Math.PI * 2); ctx.fill()
+      ctx.globalAlpha = 1
+    })
+
+    drawShip(ctx, st.shipX, st.shipY, st.tick)
+    ctx.restore()
+    raf = requestAnimationFrame(drawFrame)
+  }
+
+  function stopStage() {
+    if (raf) cancelAnimationFrame(raf)
+    raf = 0
+    if (resizeObs) { resizeObs.disconnect(); resizeObs = null }
+    canvas.onpointermove = canvas.onpointerdown = null
+    stage = null
+  }
+
+  function initStage() {
+    stopStage()
+    const { ctx, w, h } = fitCanvas()
+    stage = {
+      ctx, w, h,
+      shipX: w / 2, shipY: h * 0.82,
+      bullets: [], enemies: [], particles: [], stars: [],
+      ammo: 1, tick: 0, shake: 0, shieldFlash: 0, wavePending: false
+    }
+    for (let i = 0; i < 40; i++) {
+      stage.stars.push({
+        x: Math.random() * w, y: Math.random() * h,
+        v: 0.2 + Math.random() * 0.9, s: 0.8 + Math.random() * 1.8,
+        a: 0.35 + Math.random() * 0.5
+      })
+    }
+    spawnWave()
+    const onMove = ev => {
+      if (!stage) return
+      const r = canvas.getBoundingClientRect()
+      const clientX = ev.clientX ?? ev.touches?.[0]?.clientX
+      if (clientX == null) return
+      stage.shipX = Math.max(28, Math.min(stage.w - 28, (clientX - r.left) / r.width * stage.w))
+    }
+    canvas.onpointermove = onMove
+    canvas.onpointerdown = e => {
+      try { canvas.setPointerCapture(e.pointerId) } catch {}
+      onMove(e)
+      if (!isTyping()) fire()
+    }
+    resizeObs = new ResizeObserver(() => fitCanvas())
+    resizeObs.observe(playfield)
+    raf = requestAnimationFrame(drawFrame)
+    syncHud()
+  }
+
+  function isTyping() {
+    return document.activeElement === answerInput
+  }
+
+  function nextQuestion() {
+    if (over) return
+    if (round >= SB_ROUNDS) { endMission(); return }
+    answered = false
+    question = sbMakeQuestion(band)
+    skillLabel.textContent = question.skill + ' · Weltraumkampf'
+    expr.textContent = question.q + ' ='
+    roundHint.textContent = 'Aufgabe ' + (round + 1) + '/' + SB_ROUNDS
+    answerInput.value = ''
+    answerInput.disabled = false
+    choices.replaceChildren()
+    question.choices.forEach((n, i) => {
+      const b = btn(String(n), () => submitAnswer(n, b), 'sbChoice', 'Antwort ' + (i + 1))
+      choices.append(b)
+    })
+    syncHud()
+    startChoiceDelay()
+    later(40, () => { if (!over) answerInput.focus({ preventScroll: true }) })
+  }
+
+  function applyCorrect(early) {
+    correct++
+    streak++
+    bestStreak = Math.max(bestStreak, streak)
+    let pts = 8 + (band + 1) * 2 + Math.min(8, streak)
+    if (early) {
+      pts *= 2
+      earlyBonuses++
+      sbBeep(880, 0.08, 'square', 0.04)
+      later(70, () => sbBeep(1175, 0.12, 'triangle', 0.035))
+    } else {
+      sbBeep(660, 0.08, 'square', 0.035)
+      later(70, () => sbBeep(880, 0.1, 'square', 0.03))
+    }
+    score += pts
+    if (stage) {
+      stage.ammo = Math.min(9, stage.ammo + (early ? 2 : 1))
+      spawnBurst(stage.shipX, stage.h * 0.85, '#08786e')
+    }
+    if (streak >= 3) flashCombo(streak)
+    feedback.className = early ? 'sbFeedback bonus' : 'sbFeedback ok'
+    feedback.textContent = early ? ('Bonus! Doppelpunkte (+' + pts + ').') : ('Richtig! +' + pts + ' Punkte.')
+    pop(true)
+  }
+
+  function applyWrong() {
+    streak = 0
+    run.classList.add('shake')
+    later(280, () => run.classList.remove('shake'))
+    sbBeep(180, 0.16, 'triangle', 0.05)
+    if (stage) {
+      stage.ammo = Math.max(0, stage.ammo - 1)
+      stage.shake = 12
+      stage.shieldFlash = 16
+    }
+    feedback.className = 'sbFeedback bad'
+    feedback.textContent = 'Daneben — weiter geht’s. Richtig war ' + question.ans + '.'
+    pop(false)
+  }
+
+  function submitAnswer(n, el) {
+    if (answered || over || !question) return
+    if (el && !choicesVisible) return
+    answered = true
+    asked++
+    const early = bonusWindow && !choicesVisible
+    clearChoiceDelay()
+    bonusCue.classList.remove('on')
+    choices.classList.add('show')
+    const ok = Number(n) === question.ans
+    Array.from(choices.children).forEach(c => {
+      c.disabled = true
+      if (Number(c.textContent) === question.ans) c.classList.add('correct')
+    })
+    if (el && !ok) el.classList.add('wrong')
+    answerInput.disabled = true
+    if (ok) applyCorrect(early)
+    else applyWrong()
+    syncHud()
+    round++
+    if (round % 2 === 0 && wave < 6) wave++
+    later(ok ? (early ? 1000 : 850) : 1250, () => {
+      if (round >= SB_ROUNDS) endMission()
+      else nextQuestion()
+    })
+  }
+
+  function endMission() {
+    if (over) return
+    over = true
+    clearChoiceDelay()
+    stopStage()
+    const pct = Math.round((correct / Math.max(1, asked)) * 100)
+    const great = pct >= 70
+    const msg = great
+      ? ('Galaktisch! ' + hits + ' Treffer · Serie ' + bestStreak)
+      : ('Gute Runde! ' + correct + '/' + asked + ' richtig · ' + hits + ' Treffer')
+    finish(msg, correct, asked)
+  }
+
+  function onKey(e) {
+    if (over || !run.isConnected) return
+    if (e.key === 'Enter' && isTyping()) {
+      e.preventDefault()
+      const v = answerInput.value.trim()
+      if (v !== '' && !Number.isNaN(Number(v))) submitAnswer(Number(v), null)
+      return
+    }
+    if (isTyping()) {
+      if (['1', '2', '3', '4'].includes(e.key)) e.stopPropagation()
+      return
+    }
+    if (e.key === ' ' || e.code === 'Space') {
+      e.preventDefault()
+      fire()
+    }
+    if (stage) {
+      if (e.key === 'ArrowLeft') stage.shipX = Math.max(28, stage.shipX - 28)
+      if (e.key === 'ArrowRight') stage.shipX = Math.min(stage.w - 28, stage.shipX + 28)
+    }
+    if (choicesVisible && ['1', '2', '3', '4'].includes(e.key)) {
+      const b = choices.children[+e.key - 1]
+      if (b && !b.disabled) b.click()
+    }
+  }
+
+  scene([run])
+  document.addEventListener('keydown', onKey)
+  cleanup = () => {
+    clearChoiceDelay()
+    stopStage()
+    document.removeEventListener('keydown', onKey)
+  }
+  later(0, () => {
+    if (!run.isConnected) return
+    initStage()
+    nextQuestion()
+  })
+}
+
+Object.assign(boardActivities, { spacebattle: spaceBattleGame })
 restoreSession();
 applyPlayer(data.player);
 if (storedSnapshot && !readOnlyReason)

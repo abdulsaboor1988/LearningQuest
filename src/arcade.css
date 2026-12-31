@@ -77,3 +77,51 @@
 @media(prefers-reduced-motion:reduce){.miniBoard *{animation:none!important;transition:none!important}}
 @media(min-width:650px){.arcGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:360px){.arcGrid{gap:9px}.beeField{gap:3px;padding:6px}.arcCard .badge{width:54px;height:54px}}
+
+/* Space Battle — WonderTrail-styled ~10/70/20 run shell */
+.arcFeature{width:100%;display:flex;align-items:center;gap:14px;text-align:start;padding:12px 16px;margin:0 0 14px;color:#123752;border:2px solid #7ec8bf;background:linear-gradient(120deg,#e8f8f5 0%,#fff9e8 55%,#ffe8d4 100%);border-radius:22px;box-shadow:0 4px 0 #08786e33}
+.arcFeature .badge{width:62px;height:62px;flex:none}
+.arcFeature span:nth-child(2){flex:1;display:grid;gap:2px;min-width:0}
+.arcFeature b{font:600 1.25rem Fredoka,sans-serif}
+.arcFeature small{color:#50677a;font-weight:600;line-height:1.25}
+.arcFeature .go{color:#08786e;font-weight:800;letter-spacing:.04em;text-transform:uppercase;font-size:.72rem}
+.game:has(.sbRun){max-width:none;width:100%;padding:0;gap:8px;align-items:stretch;text-align:start}
+.sbRun{display:grid;grid-template-rows:auto minmax(180px,1fr) auto;gap:0;width:100%;min-height:min(72svh,640px);border-radius:22px;overflow:hidden;border:2px solid #c5ddd8;background:linear-gradient(180deg,#e4f0ee,#fffbef);box-shadow:0 4px 0 #15345514}
+.sbHud{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 10px;background:linear-gradient(180deg,#dff3ef,#cfeae4);border-bottom:1px solid #b7d9d2;min-height:0}
+.sbPill{display:inline-flex;align-items:center;gap:6px;background:#fffbef;border:1px solid #c5ddd8;border-radius:12px;padding:5px 9px;min-height:32px}
+.sbPill small{color:#50677a;font-size:.62rem;font-weight:700;text-transform:uppercase}
+.sbVal{font:700 .95rem Fredoka,sans-serif;color:#193956}
+.sbLaser .sbVal{color:#08786e}.sbPoints .sbVal{color:#c47a12}.sbStreak .sbVal{color:#ff7042}
+.sbVersus{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border:1px dashed #8eb8b0;border-radius:10px;background:#fffbef99;font-size:.72rem;font-weight:700;color:#193956}
+.sbVersus .sbMuted{color:#8aa0ae}.sbVersus b{color:#c47a12;font-size:.62rem;letter-spacing:.06em}
+.sbVersus small{color:#8aa0ae;font-size:.58rem;font-weight:600}
+.sbSkill{margin-left:auto;font-size:.72rem;font-weight:700;color:#08786e;letter-spacing:.04em;text-transform:uppercase}
+.sbPlay{position:relative;min-height:180px;overflow:hidden;background:linear-gradient(180deg,#7ec8d4,#e8f6f4)}
+.sbCanvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.sbCombo{position:absolute;left:50%;top:12%;transform:translate(-50%,-10px);font:700 clamp(1.1rem,3.5vw,1.7rem) Fredoka,sans-serif;color:#c47a12;text-shadow:0 2px 0 #fffbef;opacity:0;pointer-events:none;transition:opacity .2s,transform .25s;white-space:nowrap}
+.sbCombo.show{opacity:1;transform:translate(-50%,0)}
+.sbCockpit{padding:8px 12px 10px;background:linear-gradient(180deg,#fffbef,#f3f8f6);border-top:2px solid #9ecfc6;display:flex;flex-direction:column;gap:4px;min-height:0}
+.sbEquation{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;min-height:40px}
+.sbExpr{font:700 clamp(1.3rem,4vw,2rem) Fredoka,sans-serif;color:#193956}
+.sbInput{width:clamp(58px,12vw,96px);background:transparent;border:0;border-bottom:3px solid #ff7042;text-align:center;font:700 clamp(1.3rem,4vw,2rem) Fredoka,sans-serif;color:#08786e;padding:2px 4px;caret-color:#08786e;min-height:44px}
+.sbAnswerZone{margin-top:6px;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.sbBonus{display:none;align-items:center;gap:8px;font:700 clamp(.85rem,2.4vw,1.05rem) Fredoka,sans-serif;color:#c47a12}
+.sbBonus.on{display:inline-flex}
+.sbTimer{width:30px;height:30px;border-radius:50%;border:2px solid #c47a12;display:grid;place-items:center;font-size:.9rem;color:#193956;background:#fff3d0}
+.sbChoices{display:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;width:100%;max-width:480px}
+.sbChoices.show{display:grid}
+.sbChoice{padding:9px 6px;border-radius:14px;background:#e8f4f1;border:2px solid #b7d9d2;font:700 clamp(1rem,3vw,1.25rem) Fredoka,sans-serif;color:#193956;box-shadow:0 3px #08786e22;min-height:48px}
+.sbChoice.correct{background:#c8f0c4;border-color:#08786e;color:#065a52}
+.sbChoice.wrong{background:#ffe0d6;border-color:#ff7042;color:#9a3a22}
+.sbFeedback{text-align:center;min-height:1.15em;margin:2px 0 0;font-size:.82rem;font-weight:650;color:#50677a}
+.sbFeedback.ok{color:#065a52}.sbFeedback.bad{color:#9a3a22}.sbFeedback.bonus{color:#c47a12}
+.sbHints{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:.65rem;color:#8aa0ae;font-weight:600}
+.sbRun.shake{animation:sbShake .28s ease}
+@keyframes sbShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@media(max-width:600px){
+  .sbChoices{grid-template-columns:repeat(2,1fr)}
+  .sbVersus small{display:none}
+  .sbRun{min-height:min(78svh,700px)}
+  .sbSkill{width:100%;margin-left:0;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){.sbRun,.sbCombo,.sbCanvas{animation:none!important;transition:none!important}}
