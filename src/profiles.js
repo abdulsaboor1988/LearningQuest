@@ -27,6 +27,8 @@ function applyPlayer(i) {
     newDay();
     save();
     home();
+    if (typeof consumePlayDeepLink === 'function')
+        consumePlayDeepLink();
 }
 function cleanNick(s) { return Array.from(s.normalize('NFC').replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069<>]/g, '').replace(/\s+/g, ' ').trim()).slice(0, 18).join(''); }
 function onboard(slot, returnTo) {
