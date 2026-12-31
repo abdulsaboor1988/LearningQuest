@@ -75,11 +75,16 @@
 .scoops .serve{background:#087668;box-shadow:0 4px #055b56;color:white}
 .scoops .undoScoop{background:#e2ecf9;box-shadow:0 4px #b3cee7}
 @media(prefers-reduced-motion:reduce){.miniBoard *{animation:none!important;transition:none!important}}
-@media(min-width:650px){.arcGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:650px){
+  .arcGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .arcFeatures{grid-template-columns:1fr 1fr}
+}
 @media(max-width:360px){.arcGrid{gap:9px}.beeField{gap:3px;padding:6px}.arcCard .badge{width:54px;height:54px}}
 
-/* Space Battle — WonderTrail-styled ~10/70/20 run shell */
-.arcFeature{width:100%;display:flex;align-items:center;gap:14px;text-align:start;padding:12px 16px;margin:0 0 14px;color:#123752;border:2px solid #7ec8bf;background:linear-gradient(120deg,#e8f8f5 0%,#fff9e8 55%,#ffe8d4 100%);border-radius:22px;box-shadow:0 4px 0 #08786e33}
+/* Flagship arcade modes — WonderTrail-styled ~10/70/20 run shell */
+.arcFeatures{display:grid;gap:10px;width:100%;margin:0 0 14px}
+.arcFeature{width:100%;display:flex;align-items:center;gap:14px;text-align:start;padding:12px 16px;margin:0;color:#123752;border:2px solid #7ec8bf;background:linear-gradient(120deg,#e8f8f5 0%,#fff9e8 55%,#ffe8d4 100%);border-radius:22px;box-shadow:0 4px 0 #08786e33}
+.arcFeatureRace{border-color:#f0b070;background:linear-gradient(120deg,#fff3e0 0%,#e8f8f5 50%,#fff9e8 100%);box-shadow:0 4px 0 #c47a1233}
 .arcFeature .badge{width:62px;height:62px;flex:none}
 .arcFeature span:nth-child(2){flex:1;display:grid;gap:2px;min-width:0}
 .arcFeature b{font:600 1.25rem Fredoka,sans-serif}
@@ -98,6 +103,8 @@
 .sbSkill{margin-left:auto;font-size:.72rem;font-weight:700;color:#08786e;letter-spacing:.04em;text-transform:uppercase}
 .sbPlay{position:relative;min-height:180px;overflow:hidden;background:linear-gradient(180deg,#7ec8d4,#e8f6f4)}
 .sbCanvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.mrCanvas{display:block;width:100%;height:100%;touch-action:none;cursor:default}
+.mrPlay{background:linear-gradient(180deg,#7ec8d4,#fff3d6 55%,#93d660)}
 .sbCombo{position:absolute;left:50%;top:12%;transform:translate(-50%,-10px);font:700 clamp(1.1rem,3.5vw,1.7rem) Fredoka,sans-serif;color:#c47a12;text-shadow:0 2px 0 #fffbef;opacity:0;pointer-events:none;transition:opacity .2s,transform .25s;white-space:nowrap}
 .sbCombo.show{opacity:1;transform:translate(-50%,0)}
 .sbCockpit{padding:8px 12px 10px;background:linear-gradient(180deg,#fffbef,#f3f8f6);border-top:2px solid #9ecfc6;display:flex;flex-direction:column;gap:4px;min-height:0}
@@ -124,4 +131,4 @@
   .sbRun{min-height:min(78svh,700px)}
   .sbSkill{width:100%;margin-left:0;text-align:center}
 }
-@media(prefers-reduced-motion:reduce){.sbRun,.sbCombo,.sbCanvas{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){.sbRun,.sbCombo,.sbCanvas,.mrCanvas{animation:none!important;transition:none!important}}

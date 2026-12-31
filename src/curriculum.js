@@ -2,6 +2,7 @@
 const arcadeIds=['rally','balloons','bee','orbit','safari','cafe']
 Object.assign(games, {
     spacebattle:['Weltraumkampf','Laser mit Mathe laden und Aliens treffen','rocket'],
+    mathracing:['Mathe-Rennen','Richtige Antworten treiben Tempo gegen den Bot','racer'],
     rally:['Number rally','Race through the correct number gates','racer'],
     balloons:['Balloon pop','Pop the balloons in counting order','balloon'],
     bee:['Bee trail','Follow arrows to the right flower','honey'],
@@ -60,7 +61,7 @@ Object.assign(games, {
     date: ['Calendar puzzles', 'Calculate dates and weekdays', 'clock']
 });
 const groups = {
-    'Maths': ['spacebattle', 'rally', 'balloons', 'pizza', 'calculate', 'buildsum', 'count', 'amount', 'math', 'tables', 'balance', 'missing', 'order', 'pyramid', 'sequence', 'fractions', 'units', 'area', 'percent', 'algebra', 'roman'],
+    'Maths': ['spacebattle', 'mathracing', 'rally', 'balloons', 'pizza', 'calculate', 'buildsum', 'count', 'amount', 'math', 'tables', 'balance', 'missing', 'order', 'pyramid', 'sequence', 'fractions', 'units', 'area', 'percent', 'algebra', 'roman'],
     'Puzzles': ['bee', 'garden', 'spot', 'echo', 'sliding', 'tower', 'pour', 'squares', 'shapes', 'size', 'repeat', 'odd', 'jigsaw', 'pairs', 'memory', 'lights', 'trailmix', 'sudoku', 'logic'],
     'Words': ['orbit', 'sentences', 'synonyms', 'alphabet', 'riddles', 'wordsgrid', 'abc', 'trace', 'words', 'opposite', 'language'],
     'History': ['years', 'history', 'timeline'],
@@ -72,9 +73,9 @@ const groups = {
 const category = (id) => Object.keys(groups).find(k => groups[k].includes(id)) || 'Review';
 const suggested = [
     'trace paint count abc jigsaw pairs amount odd shapes repeat rainbow size trailmix memory',
-    'spacebattle math words clock tables jigsaw basket route history geo nature abc count shapes tech pairs repeat order opposite trace paint space amount flags balance odd size rainbow memory trailmix sequence',
-    'spacebattle history pyramid geo fractions route space tech tables units math basket nature words order missing area clock timeline code sudoku memory jigsaw language opposite roman lights trailmix flags paint sequence balance date pairs',
-    'spacebattle algebra lights code percent timeline logic space tech sudoku area pyramid date words money life route history balance geo missing fractions units language flags roman sequence jigsaw memory math basket nature order opposite paint clock tables pairs trailmix',
+    'spacebattle mathracing math words clock tables jigsaw basket route history geo nature abc count shapes tech pairs repeat order opposite trace paint space amount flags balance odd size rainbow memory trailmix sequence',
+    'spacebattle mathracing history pyramid geo fractions route space tech tables units math basket nature words order missing area clock timeline code sudoku memory jigsaw language opposite roman lights trailmix flags paint sequence balance date pairs',
+    'spacebattle mathracing algebra lights code percent timeline logic space tech sudoku area pyramid date words money life route history balance geo missing fractions units language flags roman sequence jigsaw memory math basket nature order opposite paint clock tables pairs trailmix',
     'logic basket lights money language history date sudoku percent life timeline code words flags geo tech space area balance memory route algebra missing fractions units roman pyramid math nature sequence order paint jigsaw pairs clock opposite tables trailmix',
     'pairs words history clock jigsaw nature memory basket paint logic space geo date life opposite flags timeline math sudoku lights pyramid tech money balance language sequence area roman units fractions tables percent order trailmix missing code route'
 ];

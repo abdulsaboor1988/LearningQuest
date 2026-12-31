@@ -1,16 +1,28 @@
 // The six short games are optional. Adding them never takes away a completed trail badge.
 
+function consumePlayDeepLink(){
+ try{
+  const u=new URL(location.href)
+  const play=u.searchParams.get('play')
+  if(!play||!['mathracing','spacebattle',...arcadeIds].includes(play))return
+  u.searchParams.delete('play')
+  history.replaceState(null,'',u.pathname+u.search+u.hash)
+  later(40,()=>{if(typeof boardActivities[play]==='function'||['mathracing','spacebattle',...arcadeIds].includes(play))launch(play,home)})
+ }catch{}
+}
 function arcadeLength(id,l){return id==='rally'?6:id==='balloons'?4+l:id==='cafe'||id==='bee'?4:5}
 const kart=(paint)=>'<g stroke="#223c57" stroke-width="3"><rect x="13" y="24" rx="8" width="74" height="20" fill="#20334a"/><rect x="10" y="64" rx="8" width="80" height="23" fill="#20334a"/><rect x="21" y="5" width="58" height="90" rx="21" fill="'+paint+'"/><path d="M28 41Q50 29 72 41L68 54H32Z" fill="#bff6ff"/><path d="M34 72H66L72 82H28Z" fill="#365376"/><rect x="13" y="86" width="74" height="8" rx="3" fill="'+paint+'"/></g><path stroke="white" stroke-width="8" d="M50 7V30M50 56V69"/><g fill="#fff6b9"><circle cx="32" cy="21" r="6"/><circle cx="68" cy="21" r="6"/></g>'
 objects.racer=kart('#ff7042')
 objects.balloon='<path d="M50 60Q37 81 56 97" stroke="#2e5677" fill="none" stroke-width="3"/><path fill="#f55570" d="M50 60l-7 12h14Z"/><ellipse cx="50" cy="35" rx="29" ry="32" fill="#ff6179"/><path d="M33 28Q35 19 44 16" stroke="#ffe5ea" fill="none" stroke-width="7" stroke-linecap="round"/>'
 objects.honey='<g stroke="#284565" stroke-width="3" fill="#f7fdff"><ellipse cx="38" cy="27" rx="16" ry="21" transform="rotate(-38 38 27)"/><ellipse cx="62" cy="27" rx="16" ry="21" transform="rotate(38 62 27)"/><ellipse cx="50" cy="58" rx="41" ry="29" fill="#ffcb3e"/></g><path d="M30 35Q21 57 30 80M48 31Q40 58 48 85" stroke="#293955" stroke-width="10" fill="none"/><circle cx="73" cy="50" r="4" fill="#193956"/><path d="M64 63q7 9 14 0" stroke="#193956" stroke-width="3" fill="none"/>'
 function arcadeLink(back){
- return btn([badge('racer'),h('span',null,h('small',null,'Weltraumkampf + 6 minis'),h('b',null,'Kids’ arcade')),icon('play')],()=>arcadeHome(back),'arcLink')
+ return btn([badge('racer'),h('span',null,h('small',null,'Weltraumkampf · Rennen + 6 minis'),h('b',null,'Kids’ arcade')),icon('play')],()=>arcadeHome(back),'arcLink')
 }
 function arcadeHome(back=home){
  const slot=data.player,band=pathIndex,again=()=>arcadeHome(back)
- const feature=btn([badge('rocket'),h('span',null,h('small',null,'Arcade · DE · + − × ÷'),h('b',null,'Weltraumkampf'),h('small',null,'Laser mit Mathe laden und Aliens treffen')),h('span',{class:'go'},'Mission →')],()=>launch('spacebattle',again),'arcFeature')
+ const feature=h('div',{class:'arcFeatures'},
+  btn([badge('rocket'),h('span',null,h('small',null,'Arcade · DE · + − × ÷'),h('b',null,'Weltraumkampf'),h('small',null,'Laser mit Mathe laden und Aliens treffen')),h('span',{class:'go'},'Mission →')],()=>launch('spacebattle',again),'arcFeature'),
+  btn([badge('racer'),h('span',null,h('small',null,'Arcade · DE · + − × ÷'),h('b',null,'Mathe-Rennen'),h('small',null,'Richtige Antworten treiben Tempo gegen den Bot')),h('span',{class:'go'},'Rennen →')],()=>launch('mathracing',again),'arcFeature arcFeatureRace'))
  const grid=h('div',{class:'arcGrid'})
  const labels=arcadeIds.map((id,i)=>{
     const best=h('small',{class:'arcBest'},'Ready to play')
