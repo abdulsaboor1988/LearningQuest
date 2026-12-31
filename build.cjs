@@ -33,6 +33,7 @@ const files=[
   "src/guest.js",
   "src/navigation.js",
   "src/arcade.js",
+  "src/spacebattle.js",
   "src/main.js"
 ]
 const fonts=read('src/fonts.css').replace(/\{\{([a-z]+-\d+\.woff2)\}\}/g,(_,file)=>fs.readFileSync('fonts/'+file).toString('base64'))

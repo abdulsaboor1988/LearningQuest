@@ -6,17 +6,18 @@ objects.racer=kart('#ff7042')
 objects.balloon='<path d="M50 60Q37 81 56 97" stroke="#2e5677" fill="none" stroke-width="3"/><path fill="#f55570" d="M50 60l-7 12h14Z"/><ellipse cx="50" cy="35" rx="29" ry="32" fill="#ff6179"/><path d="M33 28Q35 19 44 16" stroke="#ffe5ea" fill="none" stroke-width="7" stroke-linecap="round"/>'
 objects.honey='<g stroke="#284565" stroke-width="3" fill="#f7fdff"><ellipse cx="38" cy="27" rx="16" ry="21" transform="rotate(-38 38 27)"/><ellipse cx="62" cy="27" rx="16" ry="21" transform="rotate(38 62 27)"/><ellipse cx="50" cy="58" rx="41" ry="29" fill="#ffcb3e"/></g><path d="M30 35Q21 57 30 80M48 31Q40 58 48 85" stroke="#293955" stroke-width="10" fill="none"/><circle cx="73" cy="50" r="4" fill="#193956"/><path d="M64 63q7 9 14 0" stroke="#193956" stroke-width="3" fill="none"/>'
 function arcadeLink(back){
- return btn([badge('racer'),h('span',null,h('small',null,'6 mini games'),h('b',null,'Kids’ arcade')),icon('play')],()=>arcadeHome(back),'arcLink')
+ return btn([badge('racer'),h('span',null,h('small',null,'Weltraumkampf + 6 minis'),h('b',null,'Kids’ arcade')),icon('play')],()=>arcadeHome(back),'arcLink')
 }
 function arcadeHome(back=home){
  const slot=data.player,band=pathIndex,again=()=>arcadeHome(back)
+ const feature=btn([badge('rocket'),h('span',null,h('small',null,'Arcade · DE · + − × ÷'),h('b',null,'Weltraumkampf'),h('small',null,'Laser mit Mathe laden und Aliens treffen')),h('span',{class:'go'},'Mission →')],()=>launch('spacebattle',again),'arcFeature')
  const grid=h('div',{class:'arcGrid'})
  const labels=arcadeIds.map((id,i)=>{
     const best=h('small',{class:'arcBest'},'Ready to play')
     grid.append(btn([badge(games[id][2]),h('b',null,gameName(id)),h('small',null,games[id][1]),best],()=>launch(id,again),'arcCard a'+i))
     return best
  })
- mount(page([bar('Kids’ arcade',back),h('main',{class:'arcMenu'},h('h2',null,'Pick a mini game'),h('small',null,'Play at your own pace. Get a hint whenever you like.'),grid,quickGuest?h('small',null,'Guest scores last until you leave.'):databaseStatus())]),back)
+ mount(page([bar('Kids’ arcade',back),h('main',{class:'arcMenu'},feature,h('h2',null,'Pick a mini game'),h('small',null,'Play at your own pace. Get a hint whenever you like.'),grid,quickGuest?h('small',null,'Guest scores last until you leave.'):databaseStatus())]),back)
  arcadeRecords(slot,band).then(records=>{
     if(!grid.isConnected||data.player!==slot||pathIndex!==band)return
     arcadeIds.forEach((id,i)=>{
